@@ -7,7 +7,7 @@
 <p><em>A dynamic news website built with PHP, MySQL and Bootstrap 5.</em></p>
 
 <p>
-  <a href="https://technewsportal.gt.tc"><img src="https://img.shields.io/badge/live%20demo-technewsportal.gt.tc-35705c?style=for-the-badge" alt="Live demo"></a>
+  <a href="https://technewsportal.gt.tc"><img src="assets/live-demo-badge.svg" alt="Live demo"></a>
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8">
   <img src="https://img.shields.io/badge/MySQL-PDO-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL with PDO">
   <img src="https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3.3">
