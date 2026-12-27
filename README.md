@@ -228,8 +228,6 @@ present, so it is **not** used on the live site.
 
 ## Live Demo
 
-The website is deployed on InfinityFree:
-
 The website is deployed and running on InfinityFree:
 
 **<https://technewsportal.gt.tc>**
