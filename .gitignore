@@ -1,6 +1,3 @@
-# Real configuration with database credentials
-config/database.php
-
 # Operating system files
 .DS_Store
 Thumbs.db
