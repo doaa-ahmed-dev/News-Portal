@@ -177,7 +177,7 @@ published and one draft), three sample comments and one administrator account.
 1. **Get the project** and copy the application folder into your web root (`htdocs` in XAMPP):
 
    ```bash
-   git clone https://github.com/daaaahmed24031-debug/News-Portal.git
+   git clone https://github.com/doaa-ahmed-dev/News-Portal.git
    cp -r "News-Portal/G3_Tech News Portal _DoaaAhmed" /path/to/htdocs/news-portal
    ```
 
@@ -275,7 +275,7 @@ mistaken for a finished commercial product:
 
 Grade 3 Programming Project — WE School for Applied Technology, El Beheira.
 
-- GitHub: [@daaaahmed24031-debug](https://github.com/daaaahmed24031-debug)
+- GitHub: [@doaa-ahmed-dev](https://github.com/doaa-ahmed-dev)
 - Project report: [`G3_Tech News Portal _DoaaAhmed/Project_Report.pdf`](G3_Tech%20News%20Portal%20_DoaaAhmed/Project_Report.pdf)
 
 ---
