@@ -7,7 +7,6 @@
 <p><em>A dynamic news website built with PHP, MySQL and Bootstrap 5.</em></p>
 
 <p>
-  <a href="LIVE_URL_PLACEHOLDER"><img src="https://img.shields.io/badge/live%20demo-visit%20the%20website-35705c?style=for-the-badge" alt="Live demo"></a>
   <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8">
   <img src="https://img.shields.io/badge/MySQL-PDO-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL with PDO">
   <img src="https://img.shields.io/badge/Bootstrap-5.3.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap 5.3.3">
@@ -23,12 +22,11 @@
 - [Purpose and Objectives](#purpose-and-objectives)
 - [Main Features](#main-features)
 - [Technologies Used](#technologies-used)
-- [Project Structure](#project-structure)
+- [Repository Layout](#repository-layout)
 - [Database Setup](#database-setup)
 - [Installation and Local Setup](#installation-and-local-setup)
 - [Live Demo](#live-demo)
 - [Screenshots](#screenshots)
-- [Repository](#repository)
 - [Known Limitations](#known-limitations)
 - [Author](#author)
 
@@ -49,8 +47,8 @@ The project has two sides:
 
 The interface is built with Bootstrap 5 and is fully responsive, so the same pages work on a
 laptop, a tablet and a phone. The visual identity uses a dark green and gold palette
-(`#22362f`, `#35705c`, `#d4a64a`), which is applied consistently to the website, the admin
-dashboard and the login screen.
+(`#22362f`, `#35705c`, `#d4a64a`), applied consistently to the website, the admin dashboard
+and the login screen.
 
 ## Purpose and Objectives
 
@@ -107,44 +105,42 @@ course, and its goal was to practise the full path from a database to a browser:
 | Local environment | XAMPP (Apache + MySQL + PHP) |
 | Hosting | InfinityFree shared hosting (Apache + PHP + MySQL) |
 
-## Project Structure
+## Repository Layout
+
+The application itself lives in **`G3_Tech News Portal _DoaaAhmed/`**, exactly as it was
+submitted for assessment. Everything outside that folder is presentation and deployment
+material and does not change the project:
 
 ```text
-news-portal/
-├── index.php                  Home page: top story, latest posts, search and category filter
-├── post.php                   Single article: full text, related stories and comments
-├── database.sql               Full database: tables, sample data and the admin account
-├── database.hosted.sql        The same database without CREATE DATABASE / USE (for shared hosting)
-├── .htaccess                  Turns off directory listing on Apache
-├── .gitignore                 Keeps the real configuration and local files out of Git
-│
-├── config/
-│   ├── database.php           Real database connection (not committed)
-│   └── database.example.php   Template to copy for your own connection settings
-│
-├── includes/
-│   ├── header.php             Page head, styles and the opening body tag
-│   ├── nav.php                Navigation bar, categories menu and search form
-│   └── footer.php             Footer, category links and the JavaScript bundle
-│
-├── admin/
-│   ├── login.php              Admin sign-in form
-│   ├── logout.php             Destroys the session
-│   ├── index.php              Dashboard: counters, latest posts and comments
+News-Portal/
+├── G3_Tech News Portal _DoaaAhmed/     The submitted project (unchanged)
+│   ├── index.php                       Home page: top story, latest posts, search, filter
+│   ├── post.php                        Single article: full text, related posts, comments
+│   ├── database.sql                    Tables, sample data and the administrator account
+│   ├── Project_Report.pdf              Full project report and documentation
+│   ├── config/
+│   │   └── database.php                Database connection settings
 │   ├── includes/
-│   │   ├── auth.php           Session check used by every protected page
-│   │   ├── header.php         Admin head and styles
-│   │   ├── sidebar.php        Admin navigation
-│   │   └── footer.php         Admin closing markup and scripts
-│   ├── categories/            create.php · edit.php · delete.php
-│   ├── posts/                 create.php · edit.php · delete.php
-│   └── comments/              index.php · delete.php
+│   │   ├── header.php                  Page head, styles, opening body tag
+│   │   ├── nav.php                     Navigation bar, categories menu, search form
+│   │   └── footer.php                  Footer, category links, JavaScript bundle
+│   ├── admin/
+│   │   ├── login.php · logout.php      Sign in and sign out
+│   │   ├── index.php                   Dashboard: counters, latest posts and comments
+│   │   ├── includes/                   auth.php · header.php · sidebar.php · footer.php
+│   │   ├── categories/                 create.php · edit.php · delete.php
+│   │   ├── posts/                      create.php · edit.php · delete.php
+│   │   └── comments/                   index.php · delete.php
+│   ├── uploads/                        Story images
+│   └── Evidence/                       Screenshots collected while building the project
 │
-├── uploads/                   Images used by the stories (and new uploads)
-├── assets/                    Banner and logo used in this README
-├── screenshots/               Screenshots of the running website
-└── docs/
-    └── Project_Report.pdf     The full project report and documentation
+├── assets/                             Banner and logo used in this README
+├── screenshots/                        Screenshots of the running website
+├── deploy/                             Notes and files for putting the site online
+│   ├── database.example.php            Template for the production connection settings
+│   ├── database.hosted.sql             The same database without CREATE DATABASE / USE
+│   └── htaccess                        Directory-listing protection for Apache
+└── README.md
 ```
 
 ## Database Setup
@@ -178,18 +174,15 @@ published and one draft), three sample comments and one administrator account.
 
 ### Steps
 
-1. **Get the project.** Clone the repository into your web root (`htdocs` in XAMPP):
+1. **Get the project** and copy the application folder into your web root (`htdocs` in XAMPP):
 
    ```bash
-   git clone https://github.com/daaaahmed24031-debug/News-Portal-.git news-portal
+   git clone https://github.com/daaaahmed24031-debug/News-Portal.git
+   cp -r "News-Portal/G3_Tech News Portal _DoaaAhmed" /path/to/htdocs/news-portal
    ```
 
-2. **Create your configuration file.** Copy the example file and edit the four values so they
-   match your own MySQL server:
-
-   ```bash
-   cp config/database.example.php config/database.php
-   ```
+2. **Check the connection settings** in `config/database.php` inside the project folder and
+   change the four values if your MySQL server is not the default XAMPP one:
 
    ```php
    $host = "localhost";
@@ -198,11 +191,9 @@ published and one draft), three sample comments and one administrator account.
    $password = "";
    ```
 
-   `config/database.php` is listed in `.gitignore`, so your credentials are never committed.
-
 3. **Create the database.** Open phpMyAdmin (`http://localhost/phpmyadmin`), go to the
-   **Import** tab and import `database.sql`. It creates the database, the four tables and the
-   sample data.
+   **Import** tab and import `database.sql` from the project folder. It creates the database,
+   the four tables and the sample data.
 
 4. **Run the website.** Start Apache and MySQL, then open:
 
@@ -220,23 +211,22 @@ published and one draft), three sample comments and one administrator account.
    echo password_hash('your-new-password', PASSWORD_DEFAULT);
    ```
 
-### Deploying to shared hosting
+### Putting it online
 
-Shared hosts such as InfinityFree usually do not allow `CREATE DATABASE`. Create the database
-and the database user from the hosting control panel first, then import
-**`database.hosted.sql`** (identical to `database.sql`, but without the `CREATE DATABASE` and
-`USE` statements) with phpMyAdmin. After that, fill in `config/database.php` with the host,
-database name, username and password given by the host, and upload the project files to
-`htdocs`. The `uploads/` folder must be writable by PHP so that post images can be saved.
+Shared hosts such as InfinityFree do not allow `CREATE DATABASE`. Create the database and the
+database user from the hosting control panel first, then import **`deploy/database.hosted.sql`**
+(identical to `database.sql`, but without the `CREATE DATABASE` and `USE` statements). After
+that, set the host, database name, username and password given by the host in
+`config/database.php` (see `deploy/database.example.php`), upload the contents of the project
+folder to `htdocs`, and copy `deploy/htaccess` to the web root as `.htaccess`. The `uploads/`
+folder must be writable by PHP so that post images can be saved.
 
 ## Live Demo
 
-The website is deployed and running here:
+The website is deployed on InfinityFree:
 
-**LIVE_URL_PLACEHOLDER**
-
-- Public website: `LIVE_URL_PLACEHOLDER`
-- Admin dashboard: `LIVE_URL_PLACEHOLDER/admin/login.php`
+The website is being deployed to the hosting account; the public link will be added here
+as soon as it is verified.
 
 ## Screenshots
 
@@ -265,10 +255,6 @@ All screenshots below were taken from the running website.
   </tr>
 </table>
 
-## Repository
-
-<https://github.com/daaaahmed24031-debug/News-Portal->
-
 ## Known Limitations
 
 These are deliberate limits of a school project, listed honestly so that nothing here is
@@ -290,7 +276,7 @@ mistaken for a finished commercial product:
 Grade 3 Programming Project — WE School for Applied Technology, El Beheira.
 
 - GitHub: [@daaaahmed24031-debug](https://github.com/daaaahmed24031-debug)
-- Project report: [`docs/Project_Report.pdf`](docs/Project_Report.pdf)
+- Project report: [`G3_Tech News Portal _DoaaAhmed/Project_Report.pdf`](G3_Tech%20News%20Portal%20_DoaaAhmed/Project_Report.pdf)
 
 ---
 
