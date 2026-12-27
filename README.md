@@ -219,8 +219,12 @@ database user from the hosting control panel first, then import **`deploy/databa
 (identical to `database.sql`, but without the `CREATE DATABASE` and `USE` statements). After
 that, set the host, database name, username and password given by the host in
 `config/database.php` (see `deploy/database.example.php`), upload the contents of the project
-folder to `htdocs`, and copy `deploy/htaccess` to the web root as `.htaccess`. The `uploads/`
-folder must be writable by PHP so that post images can be saved.
+folder to `htdocs`. The `uploads/` folder must be writable by PHP so that post images can be
+saved.
+
+`deploy/htaccess` turns off directory listing on Apache hosts that allow it. InfinityFree
+rejects the `Options` directive and answers every page with HTTP 500 when that file is
+present, so it is **not** used on the live site.
 
 ## Live Demo
 

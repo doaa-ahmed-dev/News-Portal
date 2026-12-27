@@ -1,1 +1,3 @@
+# Directory-listing protection for Apache hosts that allow the Options directive.
+# Do not use this on InfinityFree: it rejects Options and answers every page with HTTP 500.
 Options -Indexes
